@@ -1,0 +1,13 @@
+const express = require("express");
+const cors = require("cors");
+const itemRoutes = require("./routes/items");
+const orderRoutes = require("./routes/orders");
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.use("/items", itemRoutes);
+app.use("/orders", orderRoutes);
+
+app.listen(3000, () => console.log("🔥 Rey Sidekicks API running on http://localhost:3000"));
